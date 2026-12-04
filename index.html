@@ -214,6 +214,7 @@ h3{font-size:16px}
 .foot{margin-top:34px;margin-bottom:0;padding:22px 0 26px;text-align:center}
 @media (min-width:560px){
  .facts{grid-template-columns:1fr 1fr}
+ .facts>div:first-child{grid-column:1/-1}
  .facts>div,.facts>div:first-child{display:block}
 }
 @media (min-width:768px){
@@ -227,6 +228,21 @@ h3{font-size:16px}
  section{padding-top:34px}
 }
 @media print{.hero{background:#fff;color:#000}h1{color:#000}.headline{color:#333}.card>section,.card>.foot{margin-left:0;margin-right:0}}
+
+/* ---------- contact tiles ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:10px;text-align:center}
+.contact-grid>*{margin:0}
+.tile{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 16px;border-radius:14px;border:1px solid var(--hairline);background:var(--raised);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease,border-color .2s ease,color .2s ease}
+.tile:hover{background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,139,124,.3)}
+.tile:active{transform:scale(.98)}
+.tile:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.info{padding:12px 8px;border:1px solid var(--hairline);border-radius:14px;background:var(--raised);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .2s ease,transform .2s ease}
+.info:hover{border-color:var(--teal);transform:translateY(-2px)}
+.info dt{margin:0 0 3px}
+.info dd{line-height:22px;font-size:14.5px}
+@media (min-width:560px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.tile,.info{transition:none!important}.tile:hover,.info:hover,.tile:active{transform:none!important}}
+@media print{.tile{border:0;background:none;padding:0;min-height:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -243,18 +259,13 @@ h3{font-size:16px}
 
   <section aria-labelledby="contact">
     <h2 id="contact">Contact</h2>
-    <dl class="facts">
-      <div><dt>Email</dt><dd><a href="mailto:agaaboub790@gmail.com">agaaboub790@gmail.com</a></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:+201555517013">+20 155 551 7013</a></dd></div>
-      <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer">linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130</a></dd></div>
-      <div><dt>Location</dt><dd>Damanhour, Beheira, Egypt</dd></div>
-      <div><dt>Nationality</dt><dd>Egyptian</dd></div>
-      <div><dt>Born</dt><dd>17 July 1997</dd></div>
-    </dl>
-    <div class="actions">
-      <a class="btn btn-primary" href="mailto:agaaboub790@gmail.com">Email me</a>
-      <a class="btn btn-secondary" href="tel:+201555517013">Call</a>
-      <a class="btn btn-secondary" href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="contact-grid">
+      <a class="tile" href="mailto:agaaboub790@gmail.com">Email me</a>
+      <a class="tile" href="tel:+201555517013">Call</a>
+      <a class="tile" href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <div class="info"><dt>Location</dt><dd>Damanhour, Beheira, Egypt</dd></div>
+      <div class="info"><dt>Nationality</dt><dd>Egyptian</dd></div>
+      <div class="info"><dt>Born</dt><dd>17 July 1997</dd></div>
     </div>
   </section>
 
