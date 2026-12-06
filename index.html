@@ -243,6 +243,60 @@ h3{font-size:16px}
 @media (min-width:560px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.tile,.info{transition:none!important}.tile:hover,.info:hover,.tile:active{transform:none!important}}
 @media print{.tile{border:0;background:none;padding:0;min-height:0;justify-content:center}}
+
+/* ---------- light motion (added) ---------- */
+@keyframes lm-rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes lm-pop{from{opacity:0;transform:scale(.7) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes lm-fade{from{opacity:0}to{opacity:1}}
+@keyframes lm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes lm-shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes lm-ring{0%,100%{box-shadow:0 0 0 4px rgba(255,255,255,.95),0 0 0 8px rgba(115,168,154,.7),0 14px 34px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 4px rgba(255,255,255,.95),0 0 0 11px rgba(115,168,154,.4),0 14px 34px rgba(0,0,0,.35)}}
+.js .hero .photo{animation:lm-pop .9s cubic-bezier(.22,1,.36,1) both,lm-float 5s 1s ease-in-out infinite,lm-ring 4s 1s ease-in-out infinite}
+.js .hero h1{animation:lm-rise .9s .25s cubic-bezier(.22,1,.36,1) both}
+.js .hero .headline{animation:lm-rise .9s .5s cubic-bezier(.22,1,.36,1) both}
+.js .hero-text{animation:none}
+.js [data-r]{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.js [data-r].in{opacity:1;transform:none;will-change:auto}
+.js section,.js .foot{animation:none!important}
+/* hover refinements (transform/shadow only) */
+.chips li{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.job{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.js .job[data-r].in,.js .tile[data-r].in,.js .info[data-r].in,.js .langs li[data-r].in,.js .chips li[data-r].in{transition:opacity .9s ease,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,border-color .25s ease,background-color .2s ease,color .2s ease}
+.js .hero h1::after{content:"";display:block;height:3px;width:96px;border-radius:3px;margin:12px auto 0;background:linear-gradient(90deg,rgba(255,255,255,.15),#73a89a,#e9b98f,#73a89a,rgba(255,255,255,.15));background-size:200% 100%;animation:lm-shim 3.2s linear infinite}
+@media (min-width:768px){.js .hero h1::after{margin-left:0}}
+/* heading bar grows, heading slides in */
+.js h2[data-r]{transform:translateX(-16px)}
+.js h2[data-r].in{transform:none}
+.js h2[data-r]::before{transform:scaleY(0);transform-origin:top;transition:transform .7s .25s cubic-bezier(.22,1,.36,1)}
+.js h2[data-r].in::before{transform:none}
+/* hero soft glow drift (decorative) */
+.hero>*{position:relative;z-index:1}
+.hero .hglow{position:absolute;z-index:0;border-radius:50%;pointer-events:none;will-change:transform}
+.hero .hglow.g1{width:300px;height:300px;right:-90px;top:-110px;background:radial-gradient(closest-side,rgba(115,168,154,.55),transparent);animation:lm-d1 11s ease-in-out infinite}
+.hero .hglow.g2{width:260px;height:260px;left:-90px;bottom:-110px;background:radial-gradient(closest-side,rgba(233,185,143,.45),transparent);animation:lm-d2 13s ease-in-out infinite}
+@keyframes lm-d1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,34px)}}
+@keyframes lm-d2{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,-30px)}}
+/* tiles / buttons: glow on hover, springy press */
+.tile,.btn,.info,.job,.langs li,.chips li{transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.tile:hover{box-shadow:0 12px 28px rgba(79,139,124,.38),0 0 0 4px rgba(115,168,154,.16);transform:translateY(-3px)}
+.tile:active,.btn:active{transform:scale(.95);transition-duration:.12s}
+.info:hover,.langs li:hover{box-shadow:0 8px 20px rgba(77,53,51,.10)}
+.job:hover{box-shadow:0 14px 30px rgba(77,53,51,.12),0 0 0 3px rgba(115,168,154,.10)}
+.chips li:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(79,139,124,.25)}
+@media print{.hglow{display:none}.hero h1::after{display:none}}
+/* reduced motion: keep a gentler version, never remove it */
+@media (prefers-reduced-motion:reduce){.js [data-r]{transform:translateY(14px)}.hero .hglow{animation-duration:30s}.js .hero .photo{animation:lm-pop .9s ease both,lm-ring 6s 1s ease-in-out infinite}}
+.hero{overflow:hidden}
+
+/* footer icons */
+.foot{display:flex;flex-direction:column;align-items:center;gap:12px}
+.foot .ficons{display:flex;gap:12px;justify-content:center}
+.foot a.ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--hairline);background:var(--raised);color:var(--ink);transition:background-color .2s ease,color .2s ease,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,border-color .2s ease}
+.foot a.ico svg{width:22px;height:22px;display:block;fill:currentColor}
+.foot a.ico:hover{background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 22px rgba(79,139,124,.34)}
+.foot a.ico:active{transform:scale(.93);transition-duration:.12s}
+.foot a.ico:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media print{.foot{display:none}}
 </style>
 </head>
 <body>
@@ -470,9 +524,57 @@ h3{font-size:16px}
     </ul>
   </section>
 
-  <p class="foot">Get in touch at <a href="mailto:agaaboub790@gmail.com">agaaboub790@gmail.com</a> or on <a href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+  <p class="foot"><span>Get in touch</span><span class="ficons"><a class="ico" href="mailto:agaaboub790@gmail.com" aria-label="Email Ahmed" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Zm2.1.5L12 11.4 18.9 6H5.1ZM19 7.9l-6.4 5a1 1 0 0 1-1.2 0L5 7.9V18h14V7.9Z"/></svg></a><a class="ico" href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer" aria-label="Ahmed on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></span></p>
 
 </main>
 </div>
+<script>(function(){
+var d=document,root=d.documentElement,W=window;
+root.classList.add('js');
+var emb=false;try{emb=W.self!==W.top}catch(e){emb=true}
+var hero=d.querySelector('.hero');if(hero){['g1','g2'].forEach(function(k){var g=d.createElement('i');g.className='hglow '+k;g.setAttribute('aria-hidden','true');hero.insertBefore(g,hero.firstChild)})}
+var sel=['.card>section>h2','.card>section>p','.letter','.contact-grid>*','.job','.skill','.chips li','.langs li','.foot'];
+var items=[];
+sel.forEach(function(s){[].forEach.call(d.querySelectorAll(s),function(e){if(items.indexOf(e)<0)items.push(e)})});
+items.forEach(function(e){e.setAttribute('data-r','')});
+[].forEach.call(d.querySelectorAll('.contact-grid,.langs,.chips'),function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(Math.min(i,8)*.08).toFixed(2)+'s')})});
+var pending=items.slice();
+function show(e){if(!e.classList.contains('in'))e.classList.add('in')}
+var vy=0,vh=W.innerHeight,got=false;
+function check(){
+ var top=vy,bot=vy+vh*.94,sy=emb?0:0;
+ pending=pending.filter(function(e){
+  var r=e.getBoundingClientRect(),t=r.top+(emb?0:W.pageYOffset),b=t+r.height;
+  if(t<bot&&b>top){show(e);return false}return true});
+}
+if(!emb){
+ var rd=function(){vy=W.pageYOffset;vh=W.innerHeight;check()};
+ W.addEventListener('scroll',rd,{passive:true});W.addEventListener('resize',rd);rd();
+}else{
+ // hosted frame is as tall as the page: find the visible window with sentinels
+ var STEP=16,vis={},sio,holder=d.createElement('div');
+ holder.setAttribute('aria-hidden','true');
+ holder.style.cssText='position:absolute;left:0;top:0;width:2px;height:0;pointer-events:none;visibility:hidden';
+ d.body.appendChild(holder);
+ var build=function(){
+  if(sio)sio.disconnect();holder.innerHTML='';vis={};
+  var H=root.scrollHeight,n=Math.ceil(H/STEP);
+  sio=new IntersectionObserver(function(es){
+   es.forEach(function(e){var i=e.target._i;if(e.intersectionRatio>.98)vis[i]=1;else delete vis[i]});
+   var mn=1e9,mx=-1;for(var k in vis){k=+k;if(k<mn)mn=k;if(k>mx)mx=k}
+   if(mx>=0){got=true;vy=mn*STEP;vh=Math.max(240,(mx-mn+1)*STEP);check()}
+  },{threshold:[0,1]});
+  var fr=d.createDocumentFragment();
+  for(var i=0;i<n;i++){var s=d.createElement('i');s._i=i;s.style.cssText='position:absolute;left:0;width:2px;top:'+(i*STEP)+'px;height:'+STEP+'px;visibility:hidden';fr.appendChild(s)}
+  holder.appendChild(fr);[].forEach.call(holder.children,function(s){sio.observe(s)});
+ };
+ build();var rt;W.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,300)});
+ W.addEventListener('load',function(){setTimeout(build,600)});
+ // sensor never reported: reveal top-down on a timer so nothing stays hidden
+ setTimeout(function(){if(!got){pending.forEach(function(e,i){setTimeout(function(){show(e)},i*140)});pending=[]}},2500);
+}
+setTimeout(check,50);
+})();
+</script>
 </body>
 </html>
