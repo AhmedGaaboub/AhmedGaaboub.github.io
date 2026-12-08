@@ -50,6 +50,10 @@ body{
 }
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;max-width:100%}
 .hero-text{flex:1 1 240px;min-width:0}
+.hero-links{display:flex;gap:12px;margin-top:10px;font-size:13px;line-height:20px}
+.hero-links a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hairline)}
+.hero-links a:hover{border-bottom-color:var(--teal)}
+.hero-links a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 h1{
   font-family:var(--serif);font-weight:400;font-size:clamp(30px,7.5vw,46px);
   line-height:1.06;letter-spacing:-.01em;margin:0 0 8px;
@@ -141,9 +145,8 @@ h3{font-size:15px;line-height:24px;font-weight:600;margin:0;flex:1 1 260px;min-w
   section,.foot{animation:cv-rise .5s ease-out both;animation-timeline:view();animation-range:entry 0% entry 30%}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero .photo,.hero-text,section,.foot{animation:none!important}
-  .chips li,.langs li,.btn{transition:none!important}
-  .chips li:hover,.langs li:hover,.btn:active{transform:none!important}
+  .hero .photo,.hero-text,section,.foot{animation-duration:1.1s!important}
+  .chips li,.langs li,.btn{transition-duration:.4s!important}
 }
 
 /* ---------- wider screens ---------- */
@@ -240,52 +243,58 @@ h3{font-size:16px}
 .info:hover{border-color:var(--teal);transform:translateY(-2px)}
 .info dt{margin:0 0 3px}
 .info dd{line-height:22px;font-size:14.5px}
+@media (min-width:360px){.contact-bottom .contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:360px){.contact-bottom .contact-grid .tile{width:100%;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}}
+.contact-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:0 7px;margin:12px 0 0;color:var(--ink-3);font-size:12px;line-height:18px;text-align:center}
+.contact-meta i{font-style:normal}
+@media (max-width:359px){.contact-bottom .contact-grid{grid-template-columns:1fr}}
 @media (min-width:560px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.tile,.info{transition:none!important}.tile:hover,.info:hover,.tile:active{transform:none!important}}
 @media print{.tile{border:0;background:none;padding:0;min-height:0;justify-content:center}}
 
-/* ---------- light motion (added) ---------- */
-@keyframes lm-rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-@keyframes lm-pop{from{opacity:0;transform:scale(.7) translateY(20px)}to{opacity:1;transform:none}}
-@keyframes lm-fade{from{opacity:0}to{opacity:1}}
-@keyframes lm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes lm-shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@keyframes lm-ring{0%,100%{box-shadow:0 0 0 4px rgba(255,255,255,.95),0 0 0 8px rgba(115,168,154,.7),0 14px 34px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 4px rgba(255,255,255,.95),0 0 0 11px rgba(115,168,154,.4),0 14px 34px rgba(0,0,0,.35)}}
-.js .hero .photo{animation:lm-pop .9s cubic-bezier(.22,1,.36,1) both,lm-float 5s 1s ease-in-out infinite,lm-ring 4s 1s ease-in-out infinite}
-.js .hero h1{animation:lm-rise .9s .25s cubic-bezier(.22,1,.36,1) both}
-.js .hero .headline{animation:lm-rise .9s .5s cubic-bezier(.22,1,.36,1) both}
+/* ---------- light motion (polished) ---------- */
+@keyframes lm-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lm-pop{from{opacity:0;transform:scale(.94) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes lm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes lm-shim{0%,100%{opacity:.72;transform:scaleX(.94)}50%{opacity:1;transform:scaleX(1)}}
+@keyframes lm-d1{0%,100%{transform:translate(0,0)}50%{transform:translate(-24px,18px)}}
+@keyframes lm-d2{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-18px)}}
+.js .hero .photo{animation:lm-pop 1.15s cubic-bezier(.16,1,.3,1) both,lm-float 7s 1.2s ease-in-out infinite}
+.js .hero h1{animation:lm-rise 1.05s .12s cubic-bezier(.16,1,.3,1) both}
+.js .hero .headline{animation:lm-rise 1.05s .24s cubic-bezier(.16,1,.3,1) both}
 .js .hero-text{animation:none}
-.js [data-r]{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s);will-change:opacity,transform}
-.js [data-r].in{opacity:1;transform:none;will-change:auto}
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity 1.08s cubic-bezier(.16,1,.3,1),transform 1.08s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.js [data-r]:not(.in){animation:lm-fade .01s 2.5s forwards}.js [data-r].in{animation:none}
+.js [data-r].in{opacity:1;transform:translateY(0);will-change:auto}
 .js section,.js .foot{animation:none!important}
-/* hover refinements (transform/shadow only) */
-.chips li{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
-.job{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.js .job[data-r].in,.js .tile[data-r].in,.js .info[data-r].in,.js .langs li[data-r].in,.js .chips li[data-r].in{transition:opacity .9s ease,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,border-color .25s ease,background-color .2s ease,color .2s ease}
-.js .hero h1::after{content:"";display:block;height:3px;width:96px;border-radius:3px;margin:12px auto 0;background:linear-gradient(90deg,rgba(255,255,255,.15),#73a89a,#e9b98f,#73a89a,rgba(255,255,255,.15));background-size:200% 100%;animation:lm-shim 3.2s linear infinite}
+.js h2[data-r]{transform:translateX(-12px)}
+.js h2[data-r].in{transform:translateX(0)}
+.js h2[data-r]::before{transform:scaleY(.12);transform-origin:top;transition:transform .62s .08s cubic-bezier(.16,1,.3,1)}
+.js h2[data-r].in::before{transform:scaleY(1)}
+.js .hero h1::after{content:"";display:block;height:3px;width:96px;border-radius:3px;margin:12px auto 0;background:linear-gradient(90deg,rgba(255,255,255,.15),#73a89a,#e9b98f,#73a89a,rgba(255,255,255,.15));transform-origin:center;animation:lm-shim 4.2s ease-in-out infinite}
 @media (min-width:768px){.js .hero h1::after{margin-left:0}}
-/* heading bar grows, heading slides in */
-.js h2[data-r]{transform:translateX(-16px)}
-.js h2[data-r].in{transform:none}
-.js h2[data-r]::before{transform:scaleY(0);transform-origin:top;transition:transform .7s .25s cubic-bezier(.22,1,.36,1)}
-.js h2[data-r].in::before{transform:none}
-/* hero soft glow drift (decorative) */
 .hero>*{position:relative;z-index:1}
-.hero .hglow{position:absolute;z-index:0;border-radius:50%;pointer-events:none;will-change:transform}
-.hero .hglow.g1{width:300px;height:300px;right:-90px;top:-110px;background:radial-gradient(closest-side,rgba(115,168,154,.55),transparent);animation:lm-d1 11s ease-in-out infinite}
-.hero .hglow.g2{width:260px;height:260px;left:-90px;bottom:-110px;background:radial-gradient(closest-side,rgba(233,185,143,.45),transparent);animation:lm-d2 13s ease-in-out infinite}
-@keyframes lm-d1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,34px)}}
-@keyframes lm-d2{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,-30px)}}
-/* tiles / buttons: glow on hover, springy press */
-.tile,.btn,.info,.job,.langs li,.chips li{transition-timing-function:cubic-bezier(.22,1,.36,1)}
-.tile:hover{box-shadow:0 12px 28px rgba(79,139,124,.38),0 0 0 4px rgba(115,168,154,.16);transform:translateY(-3px)}
-.tile:active,.btn:active{transform:scale(.95);transition-duration:.12s}
-.info:hover,.langs li:hover{box-shadow:0 8px 20px rgba(77,53,51,.10)}
-.job:hover{box-shadow:0 14px 30px rgba(77,53,51,.12),0 0 0 3px rgba(115,168,154,.10)}
-.chips li:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(79,139,124,.25)}
+.hero .hglow{position:absolute;z-index:0;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+.hero .hglow.g1{width:300px;height:300px;right:-90px;top:-110px;background:radial-gradient(closest-side,rgba(115,168,154,.55),transparent);animation:lm-d1 16s ease-in-out infinite}
+.hero .hglow.g2{width:260px;height:260px;left:-90px;bottom:-110px;background:radial-gradient(closest-side,rgba(233,185,143,.45),transparent);animation:lm-d2 18s ease-in-out infinite}
+.tile,.btn,.info,.job,.langs li,.chips li,.foot a.ico{transition-timing-function:cubic-bezier(.16,1,.3,1)}
+.tile,.btn,.info,.job,.langs li,.chips li,.foot a.ico{transition-property:opacity,transform}
+.tile,.btn,.info,.langs li,.chips li,.foot a.ico{transition-duration:.28s}
+.job{transition-duration:.36s}
+.tile:hover,.info:hover,.job:hover,.langs li:hover,.chips li:hover,.foot a.ico:hover{transform:translateY(-2px)}
+.tile:active,.btn:active,.foot a.ico:active{transform:scale(.97)}
+.tile,.foot a.ico{will-change:auto}
+@media (prefers-reduced-motion:reduce){
+ .js [data-r]{transform:translateY(12px);transition-duration:.72s;animation:lm-fade .01s 2.5s forwards}.js [data-r].in{animation:none}
+ .js h2[data-r]{transform:translateX(-6px)}
+ .js h2[data-r]::before{transition-duration:.5s}
+ .js .hero .photo{animation:lm-pop 1s ease-out both,lm-float 14s 1.2s ease-in-out infinite}
+ .js .hero h1,.js .hero .headline{animation-duration:.9s}
+ .js .hero .hglow.g1{animation-duration:28s}.js .hero .hglow.g2{animation-duration:32s}
+ .js .hero h1::after{animation-duration:7s}
+ .tile,.btn,.info,.job,.langs li,.chips li,.foot a.ico{transition-duration:.4s}
+}
 @media print{.hglow{display:none}.hero h1::after{display:none}}
-/* reduced motion: keep a gentler version, never remove it */
-@media (prefers-reduced-motion:reduce){.js [data-r]{transform:translateY(14px)}.hero .hglow{animation-duration:30s}.js .hero .photo{animation:lm-pop .9s ease both,lm-ring 6s 1s ease-in-out infinite}}
 .hero{overflow:hidden}
 
 /* footer icons */
@@ -308,38 +317,15 @@ h3{font-size:16px}
     <div class="hero-text">
       <h1>Ahmed Ibrahim Gaaboub</h1>
       <p class="headline">Relationship&nbsp;Manager&nbsp;| Senior&nbsp;Account&nbsp;Manager&nbsp;| IT&nbsp;/&nbsp;Data&nbsp;Analyst&nbsp;| Information&nbsp;Systems&nbsp;| Odoo&nbsp;ERP &amp;&nbsp;CRM</p>
+      <div class="hero-links" aria-label="Quick contact links"><a href="mailto:agaaboub790@gmail.com">Email</a><a href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
     </div>
   </header>
-
-  <section aria-labelledby="contact">
-    <h2 id="contact">Contact</h2>
-    <div class="contact-grid">
-      <a class="tile" href="mailto:agaaboub790@gmail.com">Email me</a>
-      <a class="tile" href="tel:+201555517013">Call</a>
-      <a class="tile" href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <div class="info"><dt>Location</dt><dd>Damanhour, Beheira, Egypt</dd></div>
-      <div class="info"><dt>Nationality</dt><dd>Egyptian</dd></div>
-      <div class="info"><dt>Born</dt><dd>17 July 1997</dd></div>
-    </div>
-  </section>
 
   <section aria-labelledby="about">
     <h2 id="about">About</h2>
     <p>Computer Science Information Systems graduate with practical experience in data analysis, data management, Odoo ERP and CRM systems. Skilled in Microsoft Excel, SQL and Python/Pandas for data cleaning, validation, analysis and reporting.</p>
     <p>Combines a technical academic background with professional experience in relationship management, account management, customer relationship management and business operations. Experienced in managing customer accounts, developing client relationships, identifying business opportunities and working with customer, transaction and business data to support data-driven reporting and decision-making.</p>
     <p>Currently developing a professional career in IT, data analysis, business information systems and relationship management.</p>
-  </section>
-
-  <section aria-labelledby="cover-letter">
-    <h2 id="cover-letter">Cover letter</h2>
-    <div class="letter">
-      <p>Dear Hiring Manager,</p>
-      <p>I am a Computer Science Information Systems graduate (AASTMT) with practical experience in data analysis, data management and Odoo ERP and CRM systems. I use Microsoft Excel, SQL and Python/Pandas for data cleaning, validation, analysis and reporting.</p>
-      <p>In my current role as Warehouse Reporting Specialist at Pure Crystal Salt, I prepare daily and monthly inventory reports, reconcile physical stock with system records and monitor inventory KPIs. At NBN Group I worked as a Data Entry Officer, entering and verifying large volumes of customer and business data. In my Odoo ERP internship at Algorithms I assisted with module configuration, data migration and sales and inventory reporting.</p>
-      <p>Before moving toward IT and data work, I spent several years in account management, relationship management and sales at Fawry, Aevapay and Tanmeyah, and in real estate sales and digital marketing at Golden World Real Estate. There I managed client accounts, generated leads, negotiated with clients, prepared sales reports and monitored account performance. This background helps me understand customers and business data together.</p>
-      <p>I would welcome the chance to bring both sides of my experience to your team and to talk about how I can contribute.</p>
-      <p class="sign">Sincerely,<br><span>Ahmed Gaaboub</span></p>
-    </div>
   </section>
 
   <section aria-labelledby="experience">
@@ -524,57 +510,52 @@ h3{font-size:16px}
     </ul>
   </section>
 
-  <p class="foot"><span>Get in touch</span><span class="ficons"><a class="ico" href="mailto:agaaboub790@gmail.com" aria-label="Email Ahmed" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Zm2.1.5L12 11.4 18.9 6H5.1ZM19 7.9l-6.4 5a1 1 0 0 1-1.2 0L5 7.9V18h14V7.9Z"/></svg></a><a class="ico" href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer" aria-label="Ahmed on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></span></p>
+  <section aria-labelledby="cover-letter">
+    <h2 id="cover-letter">Cover letter</h2>
+    <div class="letter">
+      <p>Dear Hiring Manager,</p>
+      <p>I am a Computer Science Information Systems graduate (AASTMT) with practical experience in data analysis, data management and Odoo ERP and CRM systems. I use Microsoft Excel, SQL and Python/Pandas for data cleaning, validation, analysis and reporting.</p>
+      <p>In my current role as Warehouse Reporting Specialist at Pure Crystal Salt, I prepare daily and monthly inventory reports, reconcile physical stock with system records and monitor inventory KPIs. At NBN Group I worked as a Data Entry Officer, entering and verifying large volumes of customer and business data. In my Odoo ERP internship at Algorithms I assisted with module configuration, data migration and sales and inventory reporting.</p>
+      <p>Before moving toward IT and data work, I spent several years in account management, relationship management and sales at Fawry, Aevapay and Tanmeyah, and in real estate sales and digital marketing at Golden World Real Estate. There I managed client accounts, generated leads, negotiated with clients, prepared sales reports and monitored account performance. This background helps me understand customers and business data together.</p>
+      <p>I would welcome the chance to bring both sides of my experience to your team and to talk about how I can contribute.</p>
+      <p class="sign">Sincerely,<br><span>Ahmed Gaaboub</span></p>
+    </div>
+  </section>
 
+  <section aria-labelledby="contact" class="contact-bottom">
+    <h2 id="contact">Contact</h2>
+    <div class="contact-grid">
+      <a class="tile" href="mailto:agaaboub790@gmail.com">Email me</a>
+      <a class="tile" href="tel:+201555517013">Call</a>
+      <a class="tile" href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <p class="contact-meta"><span>Damanhour, Beheira, Egypt</span><i aria-hidden="true">·</i><span>Egyptian</span><i aria-hidden="true">·</i><span>17 July 1997</span></p>
+  </section>
+
+
+
+  <p class="foot"><span>Get in touch</span><span class="ficons"><a class="ico" href="mailto:agaaboub790@gmail.com" aria-label="Email Ahmed" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Zm2.1.5L12 11.4 18.9 6H5.1ZM19 7.9l-6.4 5a1 1 0 0 1-1.2 0L5 7.9V18h14V7.9Z"/></svg></a><a class="ico" href="https://linkedin.com/in/ahmed-ibrahim-gaaboub-29b712130" target="_blank" rel="noopener noreferrer" aria-label="Ahmed on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></span></p>
 </main>
 </div>
 <script>(function(){
-var d=document,root=d.documentElement,W=window;
-root.classList.add('js');
-var emb=false;try{emb=W.self!==W.top}catch(e){emb=true}
-var hero=d.querySelector('.hero');if(hero){['g1','g2'].forEach(function(k){var g=d.createElement('i');g.className='hglow '+k;g.setAttribute('aria-hidden','true');hero.insertBefore(g,hero.firstChild)})}
-var sel=['.card>section>h2','.card>section>p','.letter','.contact-grid>*','.job','.skill','.chips li','.langs li','.foot'];
-var items=[];
-sel.forEach(function(s){[].forEach.call(d.querySelectorAll(s),function(e){if(items.indexOf(e)<0)items.push(e)})});
-items.forEach(function(e){e.setAttribute('data-r','')});
-[].forEach.call(d.querySelectorAll('.contact-grid,.langs,.chips'),function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(Math.min(i,8)*.08).toFixed(2)+'s')})});
-var pending=items.slice();
-function show(e){if(!e.classList.contains('in'))e.classList.add('in')}
-var vy=0,vh=W.innerHeight,got=false;
-function check(){
- var top=vy,bot=vy+vh*.94,sy=emb?0:0;
- pending=pending.filter(function(e){
-  var r=e.getBoundingClientRect(),t=r.top+(emb?0:W.pageYOffset),b=t+r.height;
-  if(t<bot&&b>top){show(e);return false}return true});
-}
-if(!emb){
- var rd=function(){vy=W.pageYOffset;vh=W.innerHeight;check()};
- W.addEventListener('scroll',rd,{passive:true});W.addEventListener('resize',rd);rd();
-}else{
- // hosted frame is as tall as the page: find the visible window with sentinels
- var STEP=16,vis={},sio,holder=d.createElement('div');
- holder.setAttribute('aria-hidden','true');
- holder.style.cssText='position:absolute;left:0;top:0;width:2px;height:0;pointer-events:none;visibility:hidden';
- d.body.appendChild(holder);
- var build=function(){
-  if(sio)sio.disconnect();holder.innerHTML='';vis={};
-  var H=root.scrollHeight,n=Math.ceil(H/STEP);
-  sio=new IntersectionObserver(function(es){
-   es.forEach(function(e){var i=e.target._i;if(e.intersectionRatio>.98)vis[i]=1;else delete vis[i]});
-   var mn=1e9,mx=-1;for(var k in vis){k=+k;if(k<mn)mn=k;if(k>mx)mx=k}
-   if(mx>=0){got=true;vy=mn*STEP;vh=Math.max(240,(mx-mn+1)*STEP);check()}
-  },{threshold:[0,1]});
-  var fr=d.createDocumentFragment();
-  for(var i=0;i<n;i++){var s=d.createElement('i');s._i=i;s.style.cssText='position:absolute;left:0;width:2px;top:'+(i*STEP)+'px;height:'+STEP+'px;visibility:hidden';fr.appendChild(s)}
-  holder.appendChild(fr);[].forEach.call(holder.children,function(s){sio.observe(s)});
- };
- build();var rt;W.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,300)});
- W.addEventListener('load',function(){setTimeout(build,600)});
- // sensor never reported: reveal top-down on a timer so nothing stays hidden
- setTimeout(function(){if(!got){pending.forEach(function(e,i){setTimeout(function(){show(e)},i*140)});pending=[]}},2500);
-}
-setTimeout(check,50);
-})();
-</script>
+var d=document,root=d.documentElement,W=window,items=[];
+function revealAll(){items.forEach(function(e){e.classList.add('in')})}
+try{
+ var emb=false;try{emb=W.self!==W.top}catch(e){emb=true}
+ if(emb){var hostFrame=W.frameElement;if(hostFrame){var scrollHost=hostFrame.parentElement;while(scrollHost&&scrollHost.scrollHeight<=scrollHost.clientHeight+1)scrollHost=scrollHost.parentElement;if(scrollHost&&scrollHost!==d.body&&scrollHost!==d.documentElement){W.addEventListener('scroll',function(){vy=scrollHost.scrollTop;vh=scrollHost.clientHeight;check()},{passive:true});var hostResize=new ResizeObserver(function(){vh=scrollHost.clientHeight;check()});hostResize.observe(scrollHost)}}}
+ var hero=d.querySelector('.hero');if(hero){['g1','g2'].forEach(function(k){var g=d.createElement('i');g.className='hglow '+k;g.setAttribute('aria-hidden','true');hero.insertBefore(g,hero.firstChild)})}
+ var sels=['.card>section>h2','.card>section>p','.letter','.contact-grid>*','.job','.skill','.chips li','.langs li','.foot'];
+ sels.forEach(function(sel){[].forEach.call(d.querySelectorAll(sel),function(e){if(items.indexOf(e)<0)items.push(e)})});
+ // Stagger each section's blocks, each card list, and the contact row without accumulating long delays.
+ var groups=new Map(),sectionNodes=[].slice.call(d.querySelectorAll('.card>section'));items.forEach(function(e){var section=e.closest('section'),key=e.matches('.chips li')?e.parentElement:e.matches('.langs li')?e.parentElement:e.matches('.contact-grid>*')?e.parentElement:e.matches('.job')?e.parentElement:section||e.closest('.foot')||e;var n=groups.get(key)||0;groups.set(key,n+1);var step=e.matches('.chips li')?.035:e.matches('.contact-grid>*')?.09:.075;var cap=e.matches('.chips li')?.24:.30;var base=section?Math.min(Math.max(0,sectionNodes.indexOf(section))*.06,.42):.48;e.style.setProperty('--d',(base+Math.min(n*step,cap)).toFixed(2)+'s');e.setAttribute('data-r','')});
+ root.classList.add('js');
+ var pending=items.slice(),vy=0,vh=W.innerHeight,got=false;
+ function show(e){if(!e.classList.contains('in'))e.classList.add('in')}
+ function check(){var top=vy,bot=vy+vh*.94;pending=pending.filter(function(e){var r=e.getBoundingClientRect(),t=r.top+(emb?0:W.pageYOffset),b=t+r.height;if(t<bot&&b>top){show(e);return false}return true})}
+ if(!emb){var rd=function(){vy=W.pageYOffset;vh=W.innerHeight;check()};W.addEventListener('scroll',rd,{passive:true});W.addEventListener('resize',rd);rd()}
+ else{var hostFrame=W.frameElement,hostScroller=hostFrame&&hostFrame.parentElement,hop=0;while(hostScroller&&hostScroller.scrollHeight<=hostScroller.clientHeight+1&&hop++<6)hostScroller=hostScroller.parentElement;try{console.info('reveal host',hostScroller&&hostScroller.tagName,hostScroller&&hostScroller.className,hostScroller&&hostScroller.scrollHeight,hostScroller&&hostScroller.clientHeight)}catch(e){}if(!hostScroller||hostScroller===d.body||hostScroller===d.documentElement)hostScroller=null;var readHost=function(){vy=hostScroller?hostScroller.scrollTop:0;vh=hostScroller?hostScroller.clientHeight:W.innerHeight;check()};W.addEventListener('scroll',readHost,{passive:true});if(hostScroller){hostScroller.addEventListener('scroll',readHost,{passive:true});var ro=new ResizeObserver(readHost);ro.observe(hostScroller)}W.addEventListener('resize',readHost);readHost();setTimeout(function(){revealAll()},2500)}
+ setTimeout(check,50);
+}catch(err){root.classList.remove('js');revealAll()}
+})();</script>
 </body>
 </html>
